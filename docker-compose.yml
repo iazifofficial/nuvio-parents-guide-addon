@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: parentsguide
+      POSTGRES_USER: parentsguide
+      POSTGRES_PASSWORD: parentsguide
+    volumes:
+      - parents-guide-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parentsguide"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports: ["5432:5432"]
+  api:
+    build: .
+    env_file: .env
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["7000:7000"]
+    command: ["sh", "-c", "npx prisma migrate deploy && node dist/src/index.js"]
+volumes:
+  parents-guide-postgres:

@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MediaType {
+  movie
+  series
+  episode
+}
+
+enum OverallStatus {
+  available
+  partial
+  unavailable
+  disputed
+}
+
+enum GuideCategoryName {
+  sex_nudity
+  violence_gore
+  profanity
+  alcohol_drugs_smoking
+  frightening_intense
+}
+
+enum Severity {
+  none
+  mild
+  moderate
+  severe
+  unknown
+}
+
+enum SpoilerLevel {
+  none
+  minor
+  major
+}
+
+enum VerificationStatus {
+  unverified
+  community_verified
+  moderator_verified
+}
+
+enum SourceType {
+  official_rating
+  licensed_provider
+  community_submission
+  moderator_entry
+  imported_dataset
+}
+
+enum SubmissionStatus {
+  pending
+  approved
+  rejected
+  needs_changes
+}
+
+model TitleIdentity {
+  id               String       @id @default(cuid())
+  mediaType        MediaType
+  title            String
+  releaseYear      Int?
+  imdbId           String?
+  tmdbId           Int?
+  tvdbId           Int?
+  stremioId        String?
+  seasonNumber     Int?
+  episodeNumber    Int?
+  runtimeMinutes   Int?
+  guides           ParentsGuide[]
+  submissions      Submission[]
+  duplicateFlags   DuplicateFlag[] @relation("FlaggedIdentity")
+  duplicateTargets DuplicateFlag[] @relation("DuplicateTarget")
+
+  @@index([imdbId])
+  @@index([tmdbId])
+  @@index([tvdbId])
+  @@index([stremioId])
+  @@index([mediaType, seasonNumber, episodeNumber])
+}
+
+model ParentsGuide {
+  id                  String        @id @default(cuid())
+  titleIdentityId     String
+  overallStatus       OverallStatus
+  overallSummary      String?
+  minimumSuggestedAge Int?
+  editionLabel        String?
+  contentVersion      Int           @default(1)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  titleIdentity       TitleIdentity @relation(fields: [titleIdentityId], references: [id], onDelete: Cascade)
+  categories          GuideCategory[]
+  sources             SourceRecord[]
+  auditEvents         AuditEvent[]
+
+  @@index([titleIdentityId, updatedAt])
+}
+
+model GuideCategory {
+  id             String            @id @default(cuid())
+  parentsGuideId String
+  category       GuideCategoryName
+  severity       Severity
+  summary        String?
+  spoilerLevel   SpoilerLevel      @default(none)
+  parentsGuide   ParentsGuide      @relation(fields: [parentsGuideId], references: [id], onDelete: Cascade)
+  scenes         GuideScene[]
+
+  @@unique([parentsGuideId, category])
+}
+
+model GuideScene {
+  id                 String             @id @default(cuid())
+  guideCategoryId    String
+  description        String
+  startSeconds       Int?
+  endSeconds         Int?
+  seasonNumber       Int?
+  episodeNumber      Int?
+  spoilerLevel       SpoilerLevel       @default(none)
+  verificationStatus VerificationStatus @default(unverified)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  guideCategory      GuideCategory      @relation(fields: [guideCategoryId], references: [id], onDelete: Cascade)
+  sources            SourceRecord[]
+
+  @@index([guideCategoryId])
+}
+
+model SourceRecord {
+  id              String      @id @default(cuid())
+  guideId         String?
+  sceneId         String?
+  sourceType      SourceType
+  sourceName      String
+  sourceUrl       String?
+  sourceLicense   String?
+  contributorId   String?
+  retrievedAt     DateTime?
+  attributionText String?
+  guide           ParentsGuide? @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  scene           GuideScene? @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  @@index([guideId])
+  @@index([sceneId])
+}
+
+model Submission {
+  id                   String              @id @default(cuid())
+  titleIdentityId      String
+  category             GuideCategoryName
+  severity             Severity
+  description          String
+  startSeconds         Int?
+  endSeconds           Int?
+  submitterDisplayName String?
+  status               SubmissionStatus    @default(pending)
+  moderationNotes      String?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  titleIdentity        TitleIdentity       @relation(fields: [titleIdentityId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([titleIdentityId])
+}
+
+model DuplicateFlag {
+  id                String        @id @default(cuid())
+  titleIdentityId   String
+  duplicateOfId     String
+  status            String        @default("open")
+  createdAt         DateTime      @default(now())
+  titleIdentity     TitleIdentity @relation("FlaggedIdentity", fields: [titleIdentityId], references: [id], onDelete: Cascade)
+  duplicateOf       TitleIdentity @relation("DuplicateTarget", fields: [duplicateOfId], references: [id], onDelete: Cascade)
+
+  @@unique([titleIdentityId, duplicateOfId])
+}
+
+model AuditEvent {
+  id          String        @id @default(cuid())
+  guideId     String?
+  entityType  String
+  entityId    String
+  action      String
+  actor       String
+  beforeJson  Json?
+  afterJson   Json?
+  createdAt   DateTime      @default(now())
+  guide       ParentsGuide? @relation(fields: [guideId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([guideId, createdAt])
+}

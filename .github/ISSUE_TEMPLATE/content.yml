@@ -1,0 +1,23 @@
+name: Content correction
+description: Flag an advisory for moderator review; do not paste copyrighted reviews.
+body:
+  - type: input
+    id: identifier
+    attributes:
+      {
+        label: Title identifier,
+        description: IMDb/TMDB/Stremio ID and edition.,
+      }
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes: { label: Requested correction }
+    validations: { required: true }
+  - type: textarea
+    id: provenance
+    attributes:
+      {
+        label: Source and permission,
+        description: Explain how this can be verified and redistributed.,
+      }
+    validations: { required: true }

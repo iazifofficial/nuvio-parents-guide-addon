@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nuvio-parents-guide
+    runtime: docker
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          { name: nuvio-parents-guide-db, property: connectionString }
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PARENTS_GUIDE_ADMIN_TOKEN
+        generateValue: true
+databases:
+  - name: nuvio-parents-guide-db
+    databaseName: parentsguide
+    user: parentsguide
