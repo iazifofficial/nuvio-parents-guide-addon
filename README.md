@@ -2,6 +2,10 @@
 
 An open-source, provenance-aware parental content advisory API and Nuvio/Stremio-compatible addon. It contains no streams and does not alter playback sources.
 
+Public beta: [install and configuration page](https://nuvio-parents-guide-addon.vercel.app/) · [manifest](https://nuvio-parents-guide-addon.vercel.app/manifest.json) · [API documentation](https://nuvio-parents-guide-addon.vercel.app/openapi.json)
+
+The hosted service is operational. Display inside the official NuvioMobile app depends on acceptance and release of [NuvioMobile feature request #1600](https://github.com/NuvioMedia/NuvioMobile/issues/1600) and [draft PR #1599](https://github.com/NuvioMedia/NuvioMobile/pull/1599).
+
 ## What it provides
 
 - Five normalized advisory categories with severity, concise scenes, timestamps, spoiler levels, verification state, and sources.
@@ -36,7 +40,7 @@ The seed uses only a clearly labeled fictional demonstration record (`demo:ficti
 
 ## Install
 
-During local development, paste `http://localhost:7000/manifest.json` into an addon-capable client or open `/configure`. Hosted installations require HTTPS: `https://YOUR-HOST/manifest.json`. The guide UI requires the accompanying NuvioMobile contribution.
+During local development, paste `http://localhost:7000/manifest.json` into an addon-capable client or open `/configure`. For the public beta, paste `https://nuvio-parents-guide-addon.vercel.app/manifest.json`. The guide UI requires the accompanying NuvioMobile contribution.
 
 ## Quality commands
 
