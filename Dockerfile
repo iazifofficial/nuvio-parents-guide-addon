@@ -18,4 +18,4 @@ COPY prisma ./prisma
 USER node
 EXPOSE 7000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD wget -qO- http://127.0.0.1:7000/health || exit 1
-CMD ["node", "dist/src/index.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/src/index.js"]
