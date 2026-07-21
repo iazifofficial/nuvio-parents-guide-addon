@@ -36,6 +36,8 @@ describe("parents guide API", () => {
       id: "community.nuvio.parentsguide",
       name: "Nuvio Parents Guide",
       version: "1.0.0",
+      logo: "http://localhost:7000/assets/parents-guide-logo.png",
+      background: "http://localhost:7000/assets/parents-guide-background.png",
       types: ["movie", "series"],
       catalogs: [],
     });

@@ -4,8 +4,129 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nuvio Parents Guide</title>
+    <meta
+      name="description"
+      content="Open-source, provenance-aware parental content advisories for Nuvio."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #050b20;
+        color: #f5f8ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(180deg, rgba(5, 11, 32, 0.15), #050b20 72%),
+          url("/assets/parents-guide-background.png") center top / cover
+            no-repeat fixed;
+      }
+      main {
+        width: min(760px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: clamp(18rem, 48vw, 29rem) 0 4rem;
+      }
+      .card {
+        padding: clamp(1.4rem, 4vw, 2.5rem);
+        border: 1px solid rgba(131, 205, 229, 0.25);
+        border-radius: 24px;
+        background: rgba(5, 11, 32, 0.92);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(20px);
+      }
+      h1 {
+        margin: 0 0 0.65rem;
+        font-size: clamp(2rem, 7vw, 3.75rem);
+        letter-spacing: -0.045em;
+      }
+      p {
+        color: #bdc9e1;
+        line-height: 1.65;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin: 1.5rem 0;
+      }
+      a.button {
+        display: inline-block;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        background: #76d7df;
+        color: #061127;
+        font-weight: 750;
+        text-decoration: none;
+      }
+      a.secondary {
+        background: #17284b;
+        color: #eff6ff;
+      }
+      code {
+        display: block;
+        padding: 0.9rem;
+        border-radius: 10px;
+        background: #09142e;
+        color: #9ee7ea;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+      .notice {
+        padding: 1rem;
+        border-left: 3px solid #f5b75c;
+        background: rgba(245, 183, 92, 0.08);
+      }
+      footer {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: #91a0bd;
+      }
+      footer a {
+        color: #9ee7ea;
+      }
+    </style>
   </head>
   <body>
-    <p>Nuvio Parents Guide API</p>
+    <main>
+      <section class="card">
+        <h1>Nuvio Parents Guide</h1>
+        <p>
+          Review sourced, moderated content advisories for movies and series.
+          The service contains no streams and never changes playback sources.
+        </p>
+        <div class="actions">
+          <a class="button" href="/configure">Configure addon</a>
+          <a
+            class="button secondary"
+            href="https://github.com/iazifofficial/nuvio-parents-guide-addon"
+            >View source</a
+          >
+        </div>
+        <h2>Install manually</h2>
+        <p>
+          In Nuvio, open Settings → Content &amp; Discovery → Addons → Add Addon
+          and paste:
+        </p>
+        <code>https://nuvio-parents-guide-addon.vercel.app/manifest.json</code>
+        <p class="notice">
+          <strong>Public beta:</strong> the hosted addon is operational, but the
+          native guide panel is awaiting acceptance and release in NuvioMobile.
+          Current public Nuvio builds may install the manifest without
+          displaying the custom guide.
+        </p>
+        <footer>
+          <a href="/privacy">Privacy</a> · <a href="/openapi.json">API</a> ·
+          <a
+            href="https://github.com/iazifofficial/nuvio-parents-guide-addon/issues"
+            >Support</a
+          >
+        </footer>
+      </section>
+    </main>
   </body>
 </html>
