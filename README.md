@@ -4,7 +4,7 @@ An open-source, provenance-aware parental content advisory API and Nuvio/Stremio
 
 Public beta: [install and configuration page](https://nuvio-parents-guide-addon.vercel.app/) · [manifest](https://nuvio-parents-guide-addon.vercel.app/manifest.json) · [API documentation](https://nuvio-parents-guide-addon.vercel.app/openapi.json)
 
-The hosted service is operational. Display inside the official NuvioMobile app depends on acceptance and release of [NuvioMobile feature request #1600](https://github.com/NuvioMedia/NuvioMobile/issues/1600) and [draft PR #1599](https://github.com/NuvioMedia/NuvioMobile/pull/1599).
+The hosted service is operational. Display inside the official NuvioMobile app depends on acceptance and release of [NuvioMobile feature request #1601](https://github.com/NuvioMedia/NuvioMobile/issues/1601) and [draft PR #1599](https://github.com/NuvioMedia/NuvioMobile/pull/1599).
 
 ## What it provides
 

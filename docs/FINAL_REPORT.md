@@ -20,7 +20,7 @@ No streaming resource, stream response, torrent behavior, playback-source behavi
 - Backend source: `https://github.com/iazifofficial/nuvio-parents-guide-addon`
 - Production API: `https://nuvio-parents-guide-addon.vercel.app`
 - NuvioMobile draft PR: `https://github.com/NuvioMedia/NuvioMobile/pull/1599`
-- NuvioMobile feature request: `https://github.com/NuvioMedia/NuvioMobile/issues/1600`
+- NuvioMobile feature request: `https://github.com/NuvioMedia/NuvioMobile/issues/1601`
 - Public beta release: `https://github.com/iazifofficial/nuvio-parents-guide-addon/releases/tag/v1.0.0`
 
 ## Architecture and data flow
@@ -112,5 +112,5 @@ The service is deployed at `https://nuvio-parents-guide-addon.vercel.app`; follo
 1. Install/configure Android SDK and repair CoreSimulator device service, then rerun Android assemble, iOS tests, and UI/device accessibility checks.
 2. Complete persistent mobile settings/cache and admin HTML CRUD forms if required for the first release.
 3. Confirm production backup/monitoring ownership and final operator/legal details.
-4. Obtain explicit approval in feature request 1600, capture the required screenshots, and mark the draft NuvioMobile PR ready for review.
+4. Obtain explicit approval in feature request 1601, capture the required screenshots, and mark the draft NuvioMobile PR ready for review.
 5. Submit the hosted manifest to any desired community addon directory after artwork and listing review.
