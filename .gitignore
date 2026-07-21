@@ -4,3 +4,5 @@ dist/
 coverage/
 *.db
 *.db-journal
+.vercel
+.env*
